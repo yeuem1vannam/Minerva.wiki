@@ -1,4 +1,19 @@
 ## A. Setup
+### 1. Source code: git
+![](https://i.stack.imgur.com/cEJjT.png)
+
+Git chia ra làm 2 repositories
+- `upstream`: Source nơi code của cả team sẽ được tổng hợp
+- `origin`: Source cá nhân, là fork của `upstream`, khi làm thì push code lên origin
+- Trước khi bắt đầu công việc, phải cập nhật source code từ upstream trước
+  ```bash
+  git checkout master
+  git pull upstream master
+  git checkout -b feature/xxx
+  ```
+- Khi tạo pull request, sẽ compare giữa `origin` branch `feature/xxx` với `upstream` branch `master`
+
+### 2. Application
 ```bash
 ruby -v
 #=> 2.6.1
@@ -6,6 +21,13 @@ bundle install
 bin/rails db:create db:migrate db:seed --trace
 bin/rails s
 ```
+
+### 3. Test
+```bash
+RAILS_ENV=test bin/rails db:migrate
+bundle exec rspec spec/
+```
+
 ## B. Xác thực và phân quyền (authentication & authorization)
 ### 1. Authentication: devise gem
 - Ngoài các module cơ bản, còn có thêm `invitable` và `confirmable`. 
