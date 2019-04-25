@@ -157,3 +157,24 @@ Test chia làm 2 loại: unit test và integration test.
   # Tương tự, có thể logout user, là logout theo scope như ở trên
   logout :user 
   ```
+
+# D. Coding convention
+Ngoài việc tự rèn luyện code cho đẹp, có thể sử dụng một số tool để hỗ trợ check các lỗi về convention. Trong project này có sử dụng tool tên là `rubocop`
+```bash
+bundle exec rubocop
+```
+Project sử dụng convention của `rubocop-github`, khá là dễ dùng. Ví dụ với lỗi như thế này
+```
+spec/features/admin/users/new_spec.rb:58:27: C: Style/HashSyntax: Use the new Ruby 1.9 hash syntax.
+    fill_in "user_email", :with => "tangvinhduong99@gmail.com"
+```
+Chỉ cần sửa thành như dưới đây là sẽ pass.
+```ruby
+fill_in "user_email", with: "tangvinhduong99@gmail.com"
+```
+
+**`rubocop` có thể hỗ trợ tự động sửa lỗi ( một số lỗi khó quá thì mình phải tự làm ) bằng cách thêm `-a`**
+```bash
+bundle exec rubocop -a
+```
+Tuy nhiên, vì tool sẽ edit trực tiếp code, nên cần phải commit code cũ trước khi chạy, để trong trường hợp xảy ra lỗi không như ý còn có thể checkout về code cũ.
